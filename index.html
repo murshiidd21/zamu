@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Welcome Back Zamalik 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(
+135deg,
+#ffdce9,
+#fff5f8,
+#ffe7ef
+);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:4rem;
+color:#d35d8a;
+margin-bottom:20px;
+}
+
+p{
+color:#6d4c5b;
+font-size:1.1rem;
+max-width:700px;
+line-height:1.8;
+padding:0 20px;
+}
+
+.loading-text{
+font-size:1.2rem;
+margin-bottom:20px;
+}
+
+.progress{
+width:250px;
+height:12px;
+border-radius:20px;
+background:white;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.progress-fill{
+height:100%;
+width:0%;
+background:#ff8fb1;
+animation:load 2.5s forwards;
+}
+
+@keyframes load{
+to{
+width:100%;
+}
+}
+
+.bus-container{
+position:absolute;
+width:100%;
+top:45%;
+}
+
+.bus{
+font-size:90px;
+position:absolute;
+left:-200px;
+animation:drive 4s forwards;
+}
+
+.label{
+position:absolute;
+top:95px;
+left:35px;
+font-size:14px;
+font-weight:bold;
+color:white;
+}
+
+@keyframes drive{
+to{
+left:120%;
+}
+}
+
+button{
+padding:20px 45px;
+border:none;
+border-radius:60px;
+background:#ff6fa0;
+color:white;
+font-size:1.2rem;
+cursor:pointer;
+font-weight:600;
+margin-top:35px;
+box-shadow:0 10px 30px rgba(255,111,160,.3);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:28px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+#outro{
+background:rgba(255,255,255,.92);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:30px;
+max-width:800px;
+box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.movie{
+font-family:'Playfair Display',serif;
+font-size:2rem;
+margin-bottom:30px;
+color:#d35d8a;
+}
+
+.credit{
+margin:20px 0;
+font-size:1.2rem;
+}
+
+.small{
+margin-top:40px;
+font-size:.9rem;
+opacity:.7;
+}
+
+</style>
+</head>
+<body>
+
+<div id="loading" class="screen">
+
+<div class="loading-text">
+Tracking passenger...
+</div>
+
+<div class="progress">
+<div class="progress-fill"></div>
+</div>
+
+<br>
+
+<p>ABUYA COACH HAS ENTERED NAIROBI COUNTY</p>
+
+</div>
+
+<div id="busScene" class="screen hidden">
+
+<div class="bus-container">
+
+<div class="bus">
+🚌
+</div>
+
+</div>
+
+</div>
+
+<div id="welcome" class="screen hidden">
+
+<h1>
+Welcome Back,<br>
+Zamalik 🌷
+</h1>
+
+<p>
+After extensive family visits, unnecessary delays,
+and several ignored messages...
+your return to Nairobi has officially been acknowledged.
+</p>
+
+<button onclick="flowerShower()">
+🌸 RECEIVE YOUR FLOWERS 🌸
+</button>
+
+</div>
+
+<div id="ending" class="screen hidden">
+
+<div id="outro">
+
+<div class="movie">
+A MESSAGE FROM MANAGEMENT
+</div>
+
+<div class="credit">
+Even if you leave me on delivered for 56 hours... 😂
+</div>
+
+<div class="credit">
+Even if a small birthday gift somehow became impossible to arrange... 😂
+</div>
+
+<div class="credit">
+I still remain a considerate individual.
+</div>
+
+<div class="credit">
+Sijajam.<br>
+I'm just saying. 😁
+</div>
+
+<div class="credit">
+🌷
+</div>
+
+<div class="small">
+THANK YOU FOR CHOOSING ABUYA COACH<br><br>
+Safe journeys.<br>
+Questionable friendship.<br>
+Premium customer service.<br><br>
+⭐⭐⭐⭐⭐<br><br>
+Flowers budget: Exhausted.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("loading").classList.add("hidden");
+document.getElementById("busScene").classList.remove("hidden");
+},2500);
+
+setTimeout(()=>{
+document.getElementById("busScene").classList.add("hidden");
+document.getElementById("welcome").classList.remove("hidden");
+},6500);
+
+function flowerShower(){
+
+for(let i=0;i<120;i++){
+
+const flower=document.createElement("div");
+
+flower.classList.add("flower");
+
+const flowers=["🌸","🌷","🌹","💐","🌺"];
+
+flower.innerHTML=
+flowers[Math.floor(Math.random()*flowers.length)];
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},6000);
+
+}
+
+setTimeout(()=>{
+
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("ending").classList.remove("hidden");
+
+},4500);
+
+}
+
+</script>
+
+</body>
+</html>
